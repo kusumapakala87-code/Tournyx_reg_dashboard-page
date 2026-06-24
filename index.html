@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tournyx</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #18181f;
+      --p: #7c3aed;
+      --p2: #6d28d9;
+      --p3: #a855f7;
+      --pg: #7c3aed1a;
+      --bd: #2a2a38;
+      --bd2: #3a3a50;
+      --t: #f1f0ff;
+      --t2: #a09ec0;
+      --t3: #6b6890;
+      --err: #f87171;
+      --ebg: #1f0d0d;
+      --ok: #34d399;
+      --okbg: #0d1f18;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--t);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .nav {
+      width: 100%;
+      height: 56px;
+      background: var(--bg2);
+      border-bottom: 0.5px solid var(--bd);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--p3);
+    }
+
+    .tx-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--p);
+      background: #0a0408;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--p3);
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 5px 14px;
+      border-radius: 6px;
+      border: 0.5px solid transparent;
+      font-size: 13px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--t3);
+      font-family: 'Inter', sans-serif;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--pg);
+      color: var(--p3);
+      border-color: var(--p);
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: var(--bg3);
+      color: var(--t2);
+    }
+
+    .logout-btn {
+      padding: 5px 13px;
+      border-radius: 6px;
+      border: 0.5px solid var(--bd2);
+      font-size: 13px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--t3);
+      font-family: 'Inter', sans-serif;
+      display: none;
+      transition: all 0.15s;
+    }
+
+    .logout-btn:hover {
+      background: var(--ebg);
+      color: var(--err);
+      border-color: #7f1d1d;
+    }
+
+    .pages {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    .reg-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      background: var(--bg);
+      min-height: calc(100vh - 56px);
+    }
+
+    .reg-inner {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .toast {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--okbg);
+      border: 0.5px solid var(--ok);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--ok);
+      margin-bottom: 1rem;
+    }
+
+    .toast.show {
+      display: flex;
+    }
+
+    .form-card {
+      background: var(--bg2);
+      border: 0.5px solid var(--bd);
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
+      width: 100%;
+    }
+
+    .form-head {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .tx-logo-big {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid var(--p);
+      background: #0a0408;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--p3);
+      margin: 0 auto 14px;
+    }
+
+    .form-head h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--t);
+    }
+
+    .form-head p {
+      font-size: 0.875rem;
+      color: var(--t3);
+      margin-top: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--t2);
+      margin-bottom: 5px;
+    }
+
+    .req {
+      color: var(--err);
+      margin-left: 2px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap .ico {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--t3);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 9px 34px 9px 33px;
+      border: 0.5px solid var(--bd2);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      color: var(--t);
+      background: var(--bg3);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input-wrap input::placeholder {
+      color: var(--t3);
+    }
+
+    .input-wrap input:focus {
+      border-color: var(--p);
+      box-shadow: 0 0 0 3px var(--pg);
+    }
+
+    .input-wrap input.is-err {
+      border-color: var(--err);
+      background: var(--ebg);
+    }
+
+    .input-wrap input.is-ok {
+      border-color: var(--ok);
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--t3);
+      font-size: 15px;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .err-msg {
+      display: none;
+      font-size: 12px;
+      color: var(--err);
+      margin-top: 3px;
+    }
+
+    .err-msg.show {
+      display: block;
+    }
+
+    .str-wrap {
+      display: none;
+      margin-top: 5px;
+      gap: 4px;
+    }
+
+    .str-wrap.show {
+      display: flex;
+    }
+
+    .str-seg {
+      height: 3px;
+      flex: 1;
+      border-radius: 99px;
+      background: var(--bd);
+      transition: background 0.25s;
+    }
+
+    .str-lbl {
+      font-size: 11px;
+      color: var(--t3);
+      margin-top: 3px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 10px;
+      background: var(--p);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background: var(--p2);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98);
+    }
+
+    .form-foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--t3);
+      margin-top: 12px;
+    }
+
+    .form-foot a {
+      color: var(--p3);
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .form-foot a:hover {
+      text-decoration: underline;
+    }
+
+    .dash-body {
+      flex: 1;
+      background: var(--bg);
+      padding: 1.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      min-height: calc(100vh - 56px);
+    }
+
+    .dash-inner {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      flex: 1;
+    }
+
+    .wbar {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%);
+      border-radius: 12px;
+      padding: 1.3rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .wbar-text h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .wbar-text p {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--t3);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .info-card {
+      background: var(--bg2);
+      border: 0.5px solid var(--bd);
+      border-top: 3px solid var(--card-color, var(--p));
+      border-radius: 12px;
+      padding: 1rem;
+      transition: transform 0.15s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--card-icon-bg, var(--pg));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin-bottom: 9px;
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--t3);
+      margin-bottom: 3px;
+    }
+
+    .card-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--t);
+      word-break: break-all;
+    }
+
+    .profile-box {
+      background: var(--bg2);
+      border: 0.5px solid var(--bd);
+      border-radius: 12px;
+      padding: 1.3rem 1.5rem;
+      flex: 1;
+    }
+
+    .profile-box h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--t);
+      margin-bottom: 1rem;
+      padding-bottom: 10px;
+      border-bottom: 0.5px solid var(--bd);
+    }
+
+    .p-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 0.5px solid var(--bd);
+      gap: 1rem;
+    }
+
+    .p-row:last-child {
+      border-bottom: none;
+    }
+
+    .p-key {
+      font-size: 13px;
+      color: var(--t3);
+      min-width: 120px;
+    }
+
+    .p-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--t);
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .badge {
+      background: var(--okbg);
+      color: var(--ok);
+      padding: 2px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 0.5px solid var(--ok);
+    }
+
+    .empty-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 56px);
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .empty-box h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--t);
+      margin: 12px 0 6px;
+    }
+
+    .empty-box p {
+      font-size: 13px;
+      color: var(--t3);
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 600px) {
+      .reg-wrap {
+        align-items: flex-start;
+        padding: 1rem;
+      }
+      .form-card {
+        padding: 1.5rem 1rem;
+      }
+      .wbar {
+        flex-direction: column;
+        text-align: center;
+      }
+      .p-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+      .p-val {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="tx-circle">TX</div>
+      Tournyx
+    </div>
+    <div class="nav-right">
+      <button class="tab-btn active" id="tab-reg" onclick="showPage('reg')">Register</button>
+      <button class="tab-btn" id="tab-dash" onclick="showPage('dash')">Dashboard</button>
+      <button class="logout-btn" id="logoutBtn" onclick="doLogout()">Log out</button>
+    </div>
+  </nav>
+
+  <div class="pages">
+
+    <div class="page active" id="page-reg">
+      <div class="reg-wrap">
+        <div class="reg-inner">
+
+          <div class="toast" id="toast" role="alert">
+            ✅&nbsp; Account created! Opening dashboard…
+          </div>
+
+          <div class="form-card">
+            <div class="form-head">
+              <div class="tx-logo-big">TX</div>
+              <h1>Create your account</h1>
+              <p>Join the Tournyx community today.</p>
+            </div>
+
+            <form id="registerForm" novalidate>
+
+              <div class="form-group">
+                <label for="name">Full Name <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <span class="ico">👤</span>
+                  <input type="text" id="name" placeholder="e.g. Ravi Kumar" autocomplete="name" />
+                </div>
+                <p class="err-msg" id="nameErr">Please enter your full name.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <span class="ico">✉️</span>
+                  <input type="email" id="email" placeholder="e.g. ravi@example.com" autocomplete="email" />
+                </div>
+                <p class="err-msg" id="emailErr">Enter a valid email — name@domain.com</p>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <span class="ico">📞</span>
+                  <input type="tel" id="phone" placeholder="10-digit number" maxlength="10" autocomplete="tel" />
+                </div>
+                <p class="err-msg" id="phoneErr">Phone must be exactly 10 digits.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="password">Password <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <span class="ico">🔒</span>
+                  <input type="password" id="password" placeholder="At least 6 characters" autocomplete="new-password" />
+                  <button type="button" class="eye-btn" id="togglePwd" aria-label="Show password">👁️</button>
+                </div>
+                <div class="str-wrap" id="strBar">
+                  <div class="str-seg" id="seg1"></div>
+                  <div class="str-seg" id="seg2"></div>
+                  <div class="str-seg" id="seg3"></div>
+                  <div class="str-seg" id="seg4"></div>
+                </div>
+                <div class="str-lbl" id="strLbl"></div>
+                <p class="err-msg" id="pwdErr">Password must be at least 6 characters.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPwd">Confirm Password <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <span class="ico">🔒</span>
+                  <input type="password" id="confirmPwd" placeholder="Re-enter your password" autocomplete="new-password" />
+                  <button type="button" class="eye-btn" id="toggleConf" aria-label="Show confirm password">👁️</button>
+                </div>
+                <p class="err-msg" id="confErr">Passwords do not match.</p>
+              </div>
+
+              <button type="submit" class="btn-submit">Create Account →</button>
+            </form>
+
+            <p class="form-foot">Already have an account? <a onclick="showPage('dash')">Sign in</a></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-dash">
+      <div id="dashContent"></div>
+    </div>
+
+  </div>
+
+  <script>
+    var currentUser = null;
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById('page-' + id).classList.add('active');
+      document.getElementById('tab-' + id).classList.add('active');
+      document.getElementById('logoutBtn').style.display = (id === 'dash' && currentUser) ? 'inline-block' : 'none';
+      if (id === 'dash') renderDashboard();
+    }
+
+    function safe(s) {
+      var d = document.createElement('div');
+      d.appendChild(document.createTextNode(String(s || '')));
+      return d.innerHTML;
+    }
+
+    function markError(inputId, msgId) {
+      var inp = document.getElementById(inputId);
+      var msg = document.getElementById(msgId);
+      inp.classList.add('is-err');
+      inp.classList.remove('is-ok');
+      msg.classList.add('show');
+    }
+
+    function markOk(inputId, msgId) {
+      var inp = document.getElementById(inputId);
+      var msg = document.getElementById(msgId);
+      inp.classList.remove('is-err');
+      inp.classList.add('is-ok');
+      msg.classList.remove('show');
+    }
+
+    function checkName() {
+      if (document.getElementById('name').value.trim() === '') {
+        markError('name', 'nameErr');
+        return false;
+      }
+      markOk('name', 'nameErr');
+      return true;
+    }
+
+    function checkEmail() {
+      var val = document.getElementById('email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+        markError('email', 'emailErr');
+        return false;
+      }
+      markOk('email', 'emailErr');
+      return true;
+    }
+
+    function checkPhone() {
+      if (!/^\d{10}$/.test(document.getElementById('phone').value.trim())) {
+        markError('phone', 'phoneErr');
+        return false;
+      }
+      markOk('phone', 'phoneErr');
+      return true;
+    }
+
+    function checkPassword() {
+      if (document.getElementById('password').value.length < 6) {
+        markError('password', 'pwdErr');
+        return false;
+      }
+      markOk('password', 'pwdErr');
+      return true;
+    }
+
+    function checkConfirm() {
+      var p = document.getElementById('password').value;
+      var c = document.getElementById('confirmPwd').value;
+      if (c !== p) {
+        markError('confirmPwd', 'confErr');
+        return false;
+      }
+      markOk('confirmPwd', 'confErr');
+      return true;
+    }
+
+    document.getElementById('name').addEventListener('input', checkName);
+    document.getElementById('email').addEventListener('input', checkEmail);
+    document.getElementById('phone').addEventListener('input', checkPhone);
+    document.getElementById('confirmPwd').addEventListener('input', checkConfirm);
+
+    document.getElementById('phone').addEventListener('keypress', function(e) {
+      if (e.charCode < 48 || e.charCode > 57) e.preventDefault();
+    });
+
+    document.getElementById('password').addEventListener('input', function() {
+      var val = this.value;
+      var bar = document.getElementById('strBar');
+      var lbl = document.getElementById('strLbl');
+      if (!val) { bar.classList.remove('show'); lbl.textContent = ''; return; }
+      bar.classList.add('show');
+      var score = 0;
+      if (val.length >= 6) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+      var colors = ['', '#ef4444', '#f97316', '#eab308', '#22c55e'];
+      var labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+      ['seg1', 'seg2', 'seg3', 'seg4'].forEach(function(id, i) {
+        document.getElementById(id).style.background = i < score ? colors[score] : 'var(--bd)';
+      });
+      lbl.textContent = labels[score];
+      checkPassword();
+    });
+
+    function makeToggle(btnId, inputId) {
+      document.getElementById(btnId).addEventListener('click', function() {
+        var inp = document.getElementById(inputId);
+        var hidden = inp.type === 'password';
+        inp.type = hidden ? 'text' : 'password';
+        this.textContent = hidden ? '🙈' : '👁️';
+      });
+    }
+    makeToggle('togglePwd', 'password');
+    makeToggle('toggleConf', 'confirmPwd');
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var valid = checkName() & checkEmail() & checkPhone() & checkPassword() & checkConfirm();
+      if (!valid) return;
+      currentUser = {
+        name:     document.getElementById('name').value.trim(),
+        email:    document.getElementById('email').value.trim(),
+        phone:    document.getElementById('phone').value.trim(),
+        joinedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+      };
+      var toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(function() { toast.classList.remove('show'); showPage('dash'); }, 1400);
+    });
+
+    function makeCard(color, iconBg, emoji, label, value) {
+      return '<div class="info-card" style="--card-color:' + color + ';--card-icon-bg:' + iconBg + '">' +
+        '<div class="card-icon-box">' + emoji + '</div>' +
+        '<div class="card-label">' + label + '</div>' +
+        '<div class="card-value">' + value + '</div>' +
+      '</div>';
+    }
+
+    function makeRow(key, val) {
+      return '<div class="p-row">' +
+        '<span class="p-key">' + key + '</span>' +
+        '<span class="p-val">' + val + '</span>' +
+      '</div>';
+    }
+
+    function renderDashboard() {
+      var el = document.getElementById('dashContent');
+
+      if (!currentUser) {
+        el.innerHTML =
+          '<div class="empty-wrap">' +
+            '<div class="empty-box">' +
+              '<div style="font-size:2.5rem;margin-bottom:1rem">🔒</div>' +
+              '<h2>No account found</h2>' +
+              '<p>Please register first to see your dashboard.</p>' +
+              '<button class="btn-submit" style="max-width:200px;margin:0 auto;display:block" onclick="showPage(\'reg\')">Go to Registration →</button>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      var initials = currentUser.name
+        .split(' ')
+        .map(function(w) { return w[0] || ''; })
+        .join('')
+        .toUpperCase()
+        .slice(0, 2);
+
+      var html = '';
+
+      html += '<div class="dash-body">';
+      html += '<div class="dash-inner">';
+
+      html += '<div class="wbar">';
+      html +=   '<div class="avatar">' + safe(initials) + '</div>';
+      html +=   '<div class="wbar-text">';
+      html +=     '<h2>Hi, ' + safe(currentUser.name) + '!</h2>';
+      html +=     '<p>Your Tournyx account is active and ready.</p>';
+      html +=   '</div>';
+      html += '</div>';
+
+      html += '<p class="section-label">At a Glance</p>';
+
+      html += '<div class="cards-grid">';
+      html += makeCard('#a855f7', '#1a0f2e', '✉️', 'Email Address',  safe(currentUser.email));
+      html += makeCard('#34d399', '#0d1f18', '📞', 'Phone Number',   safe(currentUser.phone));
+      html += makeCard('#818cf8', '#0f1230', '✅', 'Account Status', '<span class="badge">Active</span>');
+      html += makeCard('#f472b6', '#1f0d18', '🗓️', 'Member Since',   safe(currentUser.joinedAt));
+      html += '</div>';
+
+      html += '<div class="profile-box">';
+      html +=   '<h3>📋 Profile Details</h3>';
+      html +=   makeRow('Full Name',     safe(currentUser.name));
+      html +=   makeRow('Email',         safe(currentUser.email));
+      html +=   makeRow('Phone',         '+91 ' + safe(currentUser.phone));
+      html +=   makeRow('Account Type',  'Free Tier');
+      html +=   makeRow('Registered On', safe(currentUser.joinedAt));
+      html +=   makeRow('Status',        '<span class="badge">Active</span>');
+      html += '</div>';
+
+      html += '</div>';
+      html += '</div>';
+
+      el.innerHTML = html;
+    }
+
+    function doLogout() {
+      currentUser = null;
+      document.getElementById('registerForm').reset();
+      document.querySelectorAll('.input-wrap input').forEach(function(i) {
+        i.classList.remove('is-ok', 'is-err');
+      });
+      document.getElementById('strBar').classList.remove('show');
+      document.getElementById('strLbl').textContent = '';
+      document.getElementById('logoutBtn').style.display = 'none';
+      showPage('reg');
+    }
+  </script>
+
+</body>
+</html>
